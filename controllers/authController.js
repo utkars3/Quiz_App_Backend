@@ -17,8 +17,8 @@ const sendTokenResponse = (user, statusCode, res) => {
 
   const cookieOptions = {
     httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
-    sameSite: 'strict',
+    secure: true, // Required for sameSite: 'none'
+    sameSite: 'none',
     maxAge: 24 * 60 * 60 * 1000 // 24 hours
   };
 
@@ -275,6 +275,8 @@ exports.login = async (req, res) => {
 exports.logout = (req, res) => {
   res.cookie('token', '', {
     httpOnly: true,
+    secure: true,
+    sameSite: 'none',
     expires: new Date(0)
   });
   res.json({ success: true, message: 'Logged out successfully.' });
